@@ -15,7 +15,8 @@ app.use(cors({
     origin: (origin, callback) => {
         const isLocalOrigin = !origin ||
             /^http:\/\/localhost:\d+$/.test(origin) ||
-            /^http:\/\/127\.0\.0\.1:\d+$/.test(origin);
+            /^http:\/\/127\.0\.0\.1:\d+$/.test(origin)||
+            "https://resortproject-rx20.onrender.com";
 
         callback(null, isLocalOrigin);
     },
