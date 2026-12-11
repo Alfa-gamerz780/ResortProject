@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit"
 import axios from "axios";
+import { BASE_URL } from "../config/api";
 
 const initialState = {
     quarries: [],
@@ -14,7 +15,7 @@ export const addQuarry = createAsyncThunk(
         try {
 
             const response = await axios.post(
-                "http://localhost:3000/api/quarry/add",
+                `${BASE_URL}/api/quarry/add`,
                 data
             );
 

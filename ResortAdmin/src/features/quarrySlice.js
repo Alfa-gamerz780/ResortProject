@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from 'axios'
+import { BASE_URL } from "../config/api";
 
 const initialState = {
     quarries: [],
@@ -14,7 +15,7 @@ export const getQuarry = createAsyncThunk(
 
         try {
             const response = await axios.get(
-                "http://localhost:3000/api/quarry/get",
+                `${BASE_URL}/api/quarry/get`,
                 { withCredentials: true }
             );
             
@@ -37,7 +38,7 @@ export const deleteQuarry = createAsyncThunk(
 
         try {
             const response = await fetch(
-                `http://localhost:3000/api/quarry/delete/${id}`,
+                `${BASE_URL}/api/quarry/delete/${id}`,
                 {
                     method: "DELETE",
                     credentials: "include"

@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from 'axios'
+import { BASE_URL } from "../config/api";
 
 const initialState = {
     reviews: [],
@@ -13,7 +14,7 @@ export const getReview = createAsyncThunk(
     async (_, { rejectWithValue }) => {
         try {
             const response = await axios.get(
-                "http://localhost:3000/api/review/all",
+                `${BASE_URL}/api/review/all`,
             );
 
             return response.data.reviews || [];
@@ -32,7 +33,7 @@ export const dropReview = createAsyncThunk(
     async (id, { rejectWithValue }) => {
         try {
             const response = await fetch(
-                `http://localhost:3000/api/review/remove/${id}`,
+                `${BASE_URL}/api/review/remove/${id}`,
                 {
                     method: "DELETE",
                     credentials: "include"

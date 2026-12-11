@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 import axios from 'axios';
+import { BASE_URL } from '../config/api';
 
 const initialState = {
     user: null,
@@ -16,7 +17,7 @@ export const loginThunk = createAsyncThunk(
     async (data, { rejectWithValue }) => {
         try {
             const response = await axios.post(
-                "http://localhost:3000/api/admin/auth",
+                `${BASE_URL}/api/admin/auth`,
                 data,
                 {
                     withCredentials: true,
@@ -38,7 +39,7 @@ export const logoutThunk = createAsyncThunk(
     async (_, { rejectWithValue }) => {
         try {
             const response = await axios.post(
-                "http://localhost:3000/api/admin/logout",
+                `${BASE_URL}/api/admin/logout`,
                 {},
                 {
                     withCredentials: true,
@@ -60,7 +61,7 @@ export const getAdmin = createAsyncThunk(
     async (_, { rejectWithValue }) => {
         try {
             const response = await axios.get(
-                "http://localhost:3000/api/admin/staff",
+                `${BASE_URL}/api/admin/staff`,
                 {
                     withCredentials: true,
                     timeout: 5000
@@ -81,7 +82,7 @@ export const addStaff = createAsyncThunk(
     async (data, { rejectWithValue }) => {
         try {
             const response = await axios.post(
-                "http://localhost:3000/api/admin/add",
+                `${BASE_URL}/api/admin/add`,
                 data,
                 {
                     withCredentials: true,
@@ -103,7 +104,7 @@ export const updateStaff = createAsyncThunk(
     async ({ id, data }, { rejectWithValue }) => {
         try {
             const response = await axios.put(
-                `http://localhost:3000/api/admin/staff/${id}`,
+                `${BASE_URL}/api/admin/staff/${id}`,
                 data,
                 {
                     withCredentials: true,
@@ -125,7 +126,7 @@ export const deleteStaff = createAsyncThunk(
     async (id, { rejectWithValue }) => {
         try {
             await axios.delete(
-                `http://localhost:3000/api/admin/staff/${id}`,
+                `${BASE_URL}/api/admin/staff/${id}`,
                 {
                     withCredentials: true,
                     timeout: 5000
@@ -146,7 +147,7 @@ export const checkAuth = createAsyncThunk(
     async (_, thunkAPI) => {
         try {
             const response = await axios.get(
-                "http://localhost:3000/api/admin/verify",
+                `${BASE_URL}/api/admin/verify`,
                 {
                     withCredentials: true,
                     timeout: 5000

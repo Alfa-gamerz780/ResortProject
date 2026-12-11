@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from 'axios'
+import { BASE_URL } from "../config/api";
 
 const initialState ={
     rooms: [],
@@ -13,7 +14,7 @@ export const getRoom = createAsyncThunk(
     async (_, { rejectWithValue }) => {
         try {
             const response = await axios.get(
-                "http://localhost:3000/api/room/fetch"
+                `${BASE_URL}/api/room/fetch`
             );
 
             return response.data.rooms || [];

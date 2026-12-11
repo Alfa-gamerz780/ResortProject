@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
+import { BASE_URL } from "../config/api";
 
 const initialState = {
     bookings: [],
@@ -13,7 +14,7 @@ export const createBooking = createAsyncThunk(
     async (data, { rejectWithValue }) => {
         try {
             const response = await axios.post(
-                "http://localhost:3000/api/booking/add",
+                `${BASE_URL}/api/booking/add`,
                 data
             );
 
