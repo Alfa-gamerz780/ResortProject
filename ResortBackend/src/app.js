@@ -16,7 +16,8 @@ app.use(cors({
         const isLocalOrigin = !origin ||
             /^http:\/\/localhost:\d+$/.test(origin) ||
             /^http:\/\/127\.0\.0\.1:\d+$/.test(origin)||
-            "https://resortproject-rx20.onrender.com";
+            "https://resortproject-rx20.onrender.com"||
+            "https://resort-project-2v8s.vercel.app";
 
         callback(null, isLocalOrigin);
     },
