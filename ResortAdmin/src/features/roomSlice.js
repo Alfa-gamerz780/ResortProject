@@ -152,10 +152,39 @@ const roomSlice = createSlice({
                 state.error = action.payload;
             })
 
+            .addCase(getRoom.pending, (state) => {
+                state.loading = true;
+                state.error = null;
+            })
+
             .addCase(getRoom.fulfilled, (state, action) => {
                 state.rooms = action.payload || [];
                 state.loading = false;
                 state.error = null;
+            })
+
+            .addCase(getRoom.rejected, (state, action) => {
+                state.loading = false;
+                state.error = action.payload;
+            })
+
+            .addCase(editRoom.pending, (state) => {
+                state.loading = true;
+                state.error = null;
+            })
+
+            .addCase(editRoom.fulfilled, (state, action) => {
+                state.loading = false;
+                if (action.payload) {
+                    state.rooms = state.rooms.map((room) =>
+                        room._id === action.payload._id ? action.payload : room
+                    );
+                }
+            })
+
+            .addCase(editRoom.rejected, (state, action) => {
+                state.loading = false;
+                state.error = action.payload;
             })
 
             .addCase(deleteRoom.pending, (state) => {

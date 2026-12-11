@@ -7,6 +7,7 @@ import reviewRouter from './Routes/review.routes.js';
 import adminRouter from './Routes/admin.route.js';
 import quarryRouter from './Routes/quarry.routes.js'
 import roomRouter from './Routes/room.routes.js';
+import bookingRouter from './Routes/booking.routes.js';
 
 const app = express();
 
@@ -41,6 +42,9 @@ app.use('/api/quarry', quarryRouter);
 
 //room router
 app.use('/api/room', roomRouter);
+
+//booking router
+app.use('/api/booking', bookingRouter);
 
 
 export default app

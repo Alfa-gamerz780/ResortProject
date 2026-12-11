@@ -1,8 +1,6 @@
 import React from 'react'
 import './About.css'
 
-import abImg from '../../assets/about-img.png'
-
 import { FaCanadianMapleLeaf } from "react-icons/fa6";
 import { PiSunHorizonBold } from "react-icons/pi";
 import { MdDinnerDining } from "react-icons/md";

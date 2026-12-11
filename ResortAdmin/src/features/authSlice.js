@@ -7,17 +7,14 @@ const initialState = {
     staff: [],
     isAuthenticated: false,
     loading: true,
+    actionLoading: false,
     error: null
 };
 
 export const loginThunk = createAsyncThunk(
     "user/login",
-
     async (data, { rejectWithValue }) => {
-
-        
         try {
-  
             const response = await axios.post(
                 "http://localhost:3000/api/admin/auth",
                 data,
@@ -28,21 +25,17 @@ export const loginThunk = createAsyncThunk(
             );
 
             return response.data;
-
         } catch (error) {
-
             return rejectWithValue(
                 error.response?.data?.message || "Login Failed"
             );
-
         }
     }
 );
 
 export const logoutThunk = createAsyncThunk(
     "user/logout",
-
-    async (_, {rejectWithValue}) => {
+    async (_, { rejectWithValue }) => {
         try {
             const response = await axios.post(
                 "http://localhost:3000/api/admin/logout",
@@ -54,37 +47,95 @@ export const logoutThunk = createAsyncThunk(
             );
 
             return response.data;
-
         } catch (error) {
-
             return rejectWithValue(
                 error.response?.data?.message || "Logout Failed"
             );
-            
         }
     }
 );
 
 export const getAdmin = createAsyncThunk(
     "user/staff",
-
-    async(_, { rejectWithValue }) => {
-
+    async (_, { rejectWithValue }) => {
         try {
-            
             const response = await axios.get(
-                "http://localhost:3000/api/admin/staff"
+                "http://localhost:3000/api/admin/staff",
+                {
+                    withCredentials: true,
+                    timeout: 5000
+                }
             );
 
-            // console.log(response.data.staff);
-
             return response.data.staff || [];
-
         } catch (error) {
-            
             return rejectWithValue(
-                error.response?.data?.message || 
-                "Can't get Staff details"
+                error.response?.data?.message || "Can't get Staff details"
+            );
+        }
+    }
+);
+
+export const addStaff = createAsyncThunk(
+    "user/addStaff",
+    async (data, { rejectWithValue }) => {
+        try {
+            const response = await axios.post(
+                "http://localhost:3000/api/admin/add",
+                data,
+                {
+                    withCredentials: true,
+                    timeout: 5000
+                }
+            );
+
+            return response.data.staff;
+        } catch (error) {
+            return rejectWithValue(
+                error.response?.data?.message || "Can't add staff"
+            );
+        }
+    }
+);
+
+export const updateStaff = createAsyncThunk(
+    "user/updateStaff",
+    async ({ id, data }, { rejectWithValue }) => {
+        try {
+            const response = await axios.put(
+                `http://localhost:3000/api/admin/staff/${id}`,
+                data,
+                {
+                    withCredentials: true,
+                    timeout: 5000
+                }
+            );
+
+            return response.data.staff;
+        } catch (error) {
+            return rejectWithValue(
+                error.response?.data?.message || "Can't update staff"
+            );
+        }
+    }
+);
+
+export const deleteStaff = createAsyncThunk(
+    "user/deleteStaff",
+    async (id, { rejectWithValue }) => {
+        try {
+            await axios.delete(
+                `http://localhost:3000/api/admin/staff/${id}`,
+                {
+                    withCredentials: true,
+                    timeout: 5000
+                }
+            );
+
+            return id;
+        } catch (error) {
+            return rejectWithValue(
+                error.response?.data?.message || "Can't delete staff"
             );
         }
     }
@@ -92,11 +143,8 @@ export const getAdmin = createAsyncThunk(
 
 export const checkAuth = createAsyncThunk(
     "auth/checkAuth",
-    
-    async(_, thunkAPI) => {
-
+    async (_, thunkAPI) => {
         try {
-            
             const response = await axios.get(
                 "http://localhost:3000/api/admin/verify",
                 {
@@ -105,18 +153,11 @@ export const checkAuth = createAsyncThunk(
                 }
             );
 
-
-            
-
             return response.data;
-
         } catch (error) {
-            
             return thunkAPI.rejectWithValue(
-                error.response?.data?.message ||
-                "Not Authenticated"
+                error.response?.data?.message || "Not Authenticated"
             );
-
         }
     }
 );
@@ -124,62 +165,102 @@ export const checkAuth = createAsyncThunk(
 const authSlice = createSlice({
     name: 'auth',
     initialState,
-
     reducers: {},
-
     extraReducers: (builder) => {
         builder
             .addCase(loginThunk.pending, (state) => {
-                state.loading = true;
+                state.actionLoading = true;
+                state.error = null;
             })
-
             .addCase(loginThunk.fulfilled, (state, action) => {
-                state.loading = false;
-
+                state.actionLoading = false;
                 state.user = action.payload.user;
                 state.isAuthenticated = true;
             })
-
             .addCase(loginThunk.rejected, (state, action) => {
-                state.loading = false;
+                state.actionLoading = false;
                 state.error = action.payload;
             })
 
-            .addCase(logoutThunk.fulfilled, (state) =>{
+            .addCase(logoutThunk.fulfilled, (state) => {
                 state.user = null;
                 state.token = null;
                 state.isAuthenticated = false;
             })
 
             .addCase(getAdmin.pending, (state) => {
-                state.loading = true;
+                state.actionLoading = true;
+                state.error = null;
             })
-
-            .addCase(getAdmin.fulfilled, (state, action) =>{
-                state.loading = false;
+            .addCase(getAdmin.fulfilled, (state, action) => {
+                state.actionLoading = false;
                 state.staff = action.payload;
             })
-
             .addCase(getAdmin.rejected, (state, action) => {
-                state.loading = false;
+                state.actionLoading = false;
+                state.error = action.payload;
+            })
+
+            .addCase(addStaff.pending, (state) => {
+                state.actionLoading = true;
+                state.error = null;
+            })
+            .addCase(addStaff.fulfilled, (state, action) => {
+                state.actionLoading = false;
+                if (action.payload) {
+                    state.staff.unshift(action.payload);
+                }
+            })
+            .addCase(addStaff.rejected, (state, action) => {
+                state.actionLoading = false;
+                state.error = action.payload;
+            })
+
+            .addCase(updateStaff.pending, (state) => {
+                state.actionLoading = true;
+                state.error = null;
+            })
+            .addCase(updateStaff.fulfilled, (state, action) => {
+                state.actionLoading = false;
+                if (action.payload) {
+                    state.staff = state.staff.map((member) =>
+                        member._id === action.payload._id ? action.payload : member
+                    );
+                }
+            })
+            .addCase(updateStaff.rejected, (state, action) => {
+                state.actionLoading = false;
+                state.error = action.payload;
+            })
+
+            .addCase(deleteStaff.pending, (state) => {
+                state.actionLoading = true;
+                state.error = null;
+            })
+            .addCase(deleteStaff.fulfilled, (state, action) => {
+                state.actionLoading = false;
+                state.staff = state.staff.filter(
+                    (member) => member._id !== action.payload
+                );
+            })
+            .addCase(deleteStaff.rejected, (state, action) => {
+                state.actionLoading = false;
                 state.error = action.payload;
             })
 
             .addCase(checkAuth.pending, (state) => {
                 state.loading = true;
             })
-
             .addCase(checkAuth.fulfilled, (state, action) => {
                 state.loading = false;
                 state.isAuthenticated = true;
                 state.user = action.payload.user;
             })
-
             .addCase(checkAuth.rejected, (state) => {
                 state.loading = false;
                 state.isAuthenticated = false;
                 state.user = null;
-            })
+            });
     }
 });
 

@@ -25,6 +25,17 @@
     margin: 0;
 }
 
+.view-room-price {
+    font-size: 1.25rem;
+    margin: 0.4rem 0 1rem;
+    color: #333;
+}
+
+.view-room-price b {
+    color: #C89B3C;
+    font-size: 1.5rem;
+}
+
 .viewRoom-ex-detail {
     display: flex;
     align-items: center;

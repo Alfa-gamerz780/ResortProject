@@ -7,7 +7,7 @@ const addRoom = async (req, res) => {
         const data = req.body;
 
         if (!req.file) {
-            return res.status(401).json({
+            return res.status(400).json({
                 success: false,
                 message: "Image is required",
             });

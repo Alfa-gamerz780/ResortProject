@@ -1,0 +1,222 @@
+.admin-home-container {
+    width: 100%;
+    padding: 2rem 0 3rem;
+}
+
+.admin-welcome-banner {
+    background-color: #0F4C45;
+    color: white;
+    padding: 2rem;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.admin-banner-tag {
+    color: #C89B3C;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+}
+
+.admin-welcome-banner h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 2.5rem;
+    margin: 0.3rem 0;
+}
+
+.admin-welcome-banner b {
+    color: #C89B3C;
+}
+
+.admin-welcome-banner button {
+    background-color: #C89B3C;
+    color: white;
+    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    transition: all 0.2s ease-in-out;
+}
+
+.admin-welcome-banner button:hover {
+    box-shadow: 0 0 14px #C89B3C;
+}
+
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.admin-stat-card {
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #C89B3C;
+    border-radius: 16px;
+    padding: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(15, 76, 69, 0.15);
+}
+
+.admin-stat-icon {
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 50%;
+    background-color: #0F4C45;
+    color: #C89B3C;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.admin-stat-value {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #0F4C45;
+    line-height: 1.1;
+}
+
+.admin-stat-label {
+    color: #555;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.admin-dashboard-sections {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.admin-panel {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.admin-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.admin-panel-head h3 {
+    font-family: "Cormorant Garamond", serif;
+    color: #0F4C45;
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.admin-panel-head button {
+    background-color: #0F4C45;
+    color: white;
+    padding: 0.4rem 0.9rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.admin-recent-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.admin-recent-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    background-color: #f8faf9;
+}
+
+.admin-recent-item div {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-recent-item b {
+    color: #0F4C45;
+}
+
+.admin-recent-item small {
+    color: #666;
+}
+
+.admin-recent-right {
+    align-items: flex-end;
+    gap: 0.25rem;
+}
+
+.status-pill {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+}
+
+.status-confirmed {
+    background-color: #e6f4ea;
+    color: #137333;
+}
+
+.status-checkedin {
+    background-color: #e8f0fe;
+    color: #1967d2;
+}
+
+.status-checkedout {
+    background-color: #fef7e0;
+    color: #b06000;
+}
+
+.status-cancelled {
+    background-color: #fce8e6;
+    color: #c5221f;
+}
+
+.admin-empty-text {
+    color: #777;
+    padding: 1rem 0;
+}
+
+@media (width < 1050px) {
+    .admin-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .admin-dashboard-sections {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (width < 650px) {
+    .admin-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}

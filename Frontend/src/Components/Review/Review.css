@@ -195,6 +195,17 @@
     margin-bottom: 1rem;
 }
 
+.review-inp-info input {
+    width: 100%;
+}
+
+.review-error {
+    color: #c62828;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 0.25rem 0 0;
+}
+
 .review-form button{
     padding: 0.5rem 1.5rem;
     margin: 0.5rem;

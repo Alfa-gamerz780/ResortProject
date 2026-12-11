@@ -15,6 +15,7 @@ export const getQuarry = createAsyncThunk(
         try {
             const response = await axios.get(
                 "http://localhost:3000/api/quarry/get",
+                { withCredentials: true }
             );
             
             return response.data.quarry || [];

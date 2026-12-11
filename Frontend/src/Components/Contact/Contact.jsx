@@ -5,57 +5,51 @@ import { toast } from "react-toastify";
 
 import { MdOutlineMail } from "react-icons/md";
 import { FaPaperPlane } from "react-icons/fa6";
-import { useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { addQuarry } from '../../features/Quarry.slice';
 
-
-
 const Contact = () => {
-
-  const navigate = useNavigate();
   const dispatch = useDispatch();
 
   const {
     register,
     handleSubmit,
-    watch,
     reset,
-    formState: { errors },
-  } = useForm()
+    formState: { errors, isSubmitting },
+  } = useForm();
 
   const onSubmit = async (data) => {
     try {
       await dispatch(addQuarry(data)).unwrap();
-
       toast.success("Thanks For Contacting");
-
       reset();
     } catch (error) {
-      console.log(error)
+      toast.error(error || "Failed to send message");
     }
-  }
+  };
+
+  const openDirections = () => {
+    window.open(
+      "https://www.google.com/maps/search/?api=1&query=Armonia+Village+Resort+%26+Spa",
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
 
   return (
     <div>
-
       <div className='contact-hero-div'>
         <span style={{
           fontWeight: "bold",
           borderBottom: "3px solid #C89B3C"
         }}>CONTACT US</span>
-        <b>We'd Love to Here <span>From You</span></b>
+        <b>We'd Love to Hear <span>From You</span></b>
         <p>Whether you have a question about our resort, amenities, or booking our team is here to help you.</p>
       </div>
 
-
       <div className='message-div'>
-
         <form className='message-form-div' onSubmit={handleSubmit(onSubmit)}>
-
-
           <div className='message-div-head'>
-
             <div className='message-mail-icon'>
               <MdOutlineMail />
             </div>
@@ -64,91 +58,79 @@ const Contact = () => {
               <p>Send Us a Message</p>
               <span>We will get back to you as soon as possible</span>
             </div>
-
-
           </div>
 
           <div className='contact-form-div'>
-
             <div className='form-input mt-3'>
-              <input
-                type="text"
-                placeholder='Full Name'
-                {
-                ...register("name",
-                  {
-                    required: true,
-                  }
-                )
-                }
-              />
+              <div className='contact-field'>
+                <input
+                  type="text"
+                  placeholder='Full Name'
+                  {...register("name", {
+                    required: "Full name is required",
+                  })}
+                />
+                {errors.name && <small className='contact-error'>{errors.name.message}</small>}
+              </div>
 
+              <div className='contact-field'>
+                <input
+                  type="email"
+                  placeholder='Email Address'
+                  {...register("email", {
+                    required: "Email is required",
+                  })}
+                />
+                {errors.email && <small className='contact-error'>{errors.email.message}</small>}
+              </div>
 
-              <input
-                type="email"
-                placeholder='Email Address'
-                {
-                ...register("email",
-                  {
-                    required: true,
-                  }
-                )
-                }
-              />
-
-
-              <input
-                type="number"
-                placeholder='Phone Number'
-                inputMode="numeric"
-                onInput={(e) => {
-                  e.target.value = e.target.value.replace(/\D/g, "");
-                }}
-                {
-                ...register("phoneNo",
-                  {
-                    required: true,
-                    minLength: { value: 9, message: "Phone number should contain 10 digits" },
+              <div className='contact-field'>
+                <input
+                  type="number"
+                  placeholder='Phone Number'
+                  inputMode="numeric"
+                  onInput={(e) => {
+                    e.target.value = e.target.value.replace(/\D/g, "");
+                  }}
+                  {...register("phoneNo", {
+                    required: "Phone number is required",
+                    minLength: { value: 10, message: "Phone number should contain 10 digits" },
                     maxLength: { value: 10, message: "Phone number should contain 10 digits" },
                     pattern: {
                       value: /^[6-9]\d{9}$/,
                       message: "Enter a valid 10-digit mobile number",
                     },
-                  }
-                )
-                }
-              />
-              {/* {errors.phoneNo && toast.error(errors.phoneNo.message)} */}
+                  })}
+                />
+                {errors.phoneNo && <small className='contact-error'>{errors.phoneNo.message}</small>}
+              </div>
 
-              <input
-                type="text"
-                placeholder='Subject'
-                {
-                ...register("subject",
-                  {
-                    required: true,
-                  }
-                )
-                }
-              />
+              <div className='contact-field'>
+                <input
+                  type="text"
+                  placeholder='Subject'
+                  {...register("subject", {
+                    required: "Subject is required",
+                  })}
+                />
+                {errors.subject && <small className='contact-error'>{errors.subject.message}</small>}
+              </div>
             </div>
 
             <textarea
               placeholder='Your Message'
-              {
-              ...register("message",
-                {
-                  required: true,
-                }
-              )
-              }
+              {...register("message", {
+                required: "Message is required",
+              })}
             ></textarea>
-            <button><FaPaperPlane /> Send Message</button>
+            {errors.message && <small className='contact-error'>{errors.message.message}</small>}
+            <div>
+              <button type='submit' disabled={isSubmitting}>
+                <FaPaperPlane /> {isSubmitting ? "Sending..." : "Send Message"}
+              </button>
+            </div>
           </div>
-
-
         </form>
-
 
         <div className='resort-map-div'>
           <iframe
@@ -162,13 +144,13 @@ const Contact = () => {
             title="Google Map"
           ></iframe>
 
-          <button><FaPaperPlane /> Get Direction</button>
+          <button type='button' onClick={openDirections}>
+            <FaPaperPlane /> Get Direction
+          </button>
         </div>
-
       </div>
-
     </div>
-  )
-}
+  );
+};
 
-export default Contact
+export default Contact;

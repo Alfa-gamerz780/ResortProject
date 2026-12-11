@@ -30,7 +30,7 @@ const addQuarry = async (req, res) => {
 const getQuarry = async (req, res)=>{
 
     try {
-        const quarry = await Quarry.find();
+        const quarry = await Quarry.find().sort({ createdAt: -1 });
 
         res.status(200).json({
             success: true,
@@ -40,17 +40,15 @@ const getQuarry = async (req, res)=>{
 
     } catch (error) {
         
-        res.status(401).json({
+        res.status(500).json({
             success: false,
-            message: "Can't Found Quarries"
+            message: "Can't Find Quarries"
         });
     }
     
 };
 
 const deleteQuarry = async (req, res) =>{
-
-    console.log(req.params);
     try {
         const { id } = req.params;
         

@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import './Login.css';
 import '../animation.css';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { loginThunk } from '../../features/authSlice';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify'
 import { useForm } from 'react-hook-form';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
@@ -15,7 +15,7 @@ const Login = () => {
   const [serverError, setServerError] = useState('');
   const dispatch = useDispatch();
   const navigate = useNavigate();
-
+  const { isAuthenticated, loading } = useSelector((state) => state.auth);
 
   const {
     register,
@@ -26,6 +26,10 @@ const Login = () => {
       isSubmitting
     }
   } = useForm();
+
+  if (!loading && isAuthenticated) {
+    return <Navigate to="/home" replace />;
+  }
 
 
   const handleToggle = () => {

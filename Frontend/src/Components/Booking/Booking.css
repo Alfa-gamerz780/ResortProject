@@ -1,55 +1,272 @@
-.booking-body{
-    padding: 1rem 0;
-    width: 95%;
-    justify-self: center;
+.booking-body {
+    padding: 2rem 0 3rem;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
-.booking-head{
-    width: 65%;
+.booking-status-state {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    color: #0F4C45;
+    font-family: "Cormorant Garamond", serif;
+}
+
+.booking-topbar {
     display: flex;
     align-items: center;
-    justify-content: start;
-    gap: 3rem;
-    padding: 0.5rem 1rem;
-    border-radius: 1rem;
-    box-shadow: 0 0 12px gray;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.booking-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #0F4C45;
+    color: white;
+    border: none;
+    padding: 0.55rem 1.2rem;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.booking-back-btn:hover {
+    box-shadow: 0 0 12px #0F4C45;
+}
+
+.booking-brand {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0F4C45;
+    border-bottom: 2px solid #C89B3C;
+}
+
+.booking-head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2.5rem;
+    padding: 1.25rem;
+    border-radius: 1.2rem;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+    background-color: white;
+    margin-bottom: 2rem;
 }
 
 .book-room-img {
-    width: 30%;
+    width: 28%;
+    min-width: 220px;
 }
 
-.book-room-img img{
+.book-room-img img {
     width: 100%;
+    height: 180px;
+    object-fit: cover;
     border-radius: 1rem;
+}
+
+.booking-tag {
+    color: #C89B3C;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
 }
 
 .book-room-details p {
     color: #0F4C45;
     font-family: "Cormorant Garamond", serif;
-    font-size: 3rem;
+    font-size: 2.6rem;
+    font-weight: 700;
     margin: 0;
 }
 
+.booking-price-line {
+    font-size: 1.15rem;
+    margin-bottom: 0.8rem;
+}
+
+.booking-price-line b {
+    color: #C89B3C;
+    font-size: 1.35rem;
+}
 
 .bookRoom-ex-detail {
     display: flex;
     align-items: center;
-    justify-content: start;
-    gap: 2rem;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 1.8rem;
 }
 
 .bookRoom-detail {
     display: flex;
     align-items: center;
-    justify-content: space-around;
-    gap: 1rem;
-    font-size: 2rem;
+    gap: 0.6rem;
+    font-size: 1.4rem;
     color: #C89B3C;
 }
 
 .bookRoom-detail span {
-    color: black;
+    color: #222;
     font-size: 1rem;
     margin: 0;
+}
+
+.booking-content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.booking-form {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 1.2rem;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+}
+
+.booking-form h3,
+.booking-summary-card h3 {
+    font-family: "Cormorant Garamond", serif;
+    color: #0F4C45;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+}
+
+.booking-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+    margin-bottom: 1.2rem;
+}
+
+.booking-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.booking-field label {
+    font-weight: 600;
+    color: #0F4C45;
+    font-size: 0.95rem;
+}
+
+.booking-field input,
+.booking-field select {
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    border: 2px solid #ccc;
+    font-weight: 600;
+    outline: none;
+}
+
+.booking-field input:focus,
+.booking-field select:focus {
+    border-color: #C89B3C;
+}
+
+.booking-error {
+    color: #c62828;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.booking-submit-btn {
+    margin-top: 0.5rem;
+    width: 100%;
+    padding: 0.95rem 1.5rem;
+    border: none;
+    border-radius: 14px;
+    background-color: #0F4C45;
+    color: white;
+    font-weight: 700;
+    font-size: 1.05rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    transition: all 0.25s ease-in-out;
+}
+
+.booking-submit-btn:hover:not(:disabled) {
+    box-shadow: 0 0 15px #C89B3C;
+}
+
+.booking-submit-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.booking-summary-card {
+    background-color: #0F4C45;
+    color: white;
+    padding: 2rem;
+    border-radius: 1.2rem;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+}
+
+.booking-summary-card h3 {
+    color: #C89B3C;
+    margin-bottom: 0.5rem;
+}
+
+.booking-summary-card hr {
+    border-color: rgba(200, 155, 60, 0.45);
+}
+
+.summary-line,
+.summary-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0.85rem 0;
+}
+
+.summary-total {
+    font-size: 1.3rem;
+    color: #C89B3C;
+}
+
+.summary-note {
+    margin-top: 1.2rem;
+    font-size: 0.9rem;
+    color: #e2e8f0;
+}
+
+@media (width < 950px) {
+    .booking-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .book-room-img {
+        width: 100%;
+    }
+
+    .booking-content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (width < 600px) {
+    .booking-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .book-room-details p {
+        font-size: 2rem;
+    }
 }

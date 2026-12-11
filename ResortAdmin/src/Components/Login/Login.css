@@ -68,6 +68,17 @@
     justify-content: center;
 }
 
+.error-msg {
+    width: 100%;
+    color: #ffe5e5;
+    background-color: rgba(198, 40, 40, 0.78);
+    padding: 0.45rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+}
+
 .login-btn {
     width: 30%;
     color: white;

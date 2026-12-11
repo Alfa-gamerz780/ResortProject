@@ -95,6 +95,22 @@
     gap: 1rem 2rem ;
 }
 
+.contact-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.contact-field input {
+    width: 100%;
+}
+
+.contact-error {
+    color: #c62828;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
 .contact-form-div input, .contact-form-div textarea{
     padding: 1rem;
     border-radius: 12px;

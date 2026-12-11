@@ -6,12 +6,11 @@ import Login from "../Components/Login/Login";
 import Staff from "../Components/Profile/Staff";
 import Review from "../Components/Review/Review";
 import RoomSet from "../Components/RoomSet/RoomSet";
-
 import ProtectedRoute from "./ProtectedRoute";
 import Quarry from "../Components/Quarries/Quarry";
+import Bookings from "../Components/Bookings/Bookings";
 
 const route = createBrowserRouter([
-
   {
     path: "/",
     element: (
@@ -20,8 +19,6 @@ const route = createBrowserRouter([
       </div>
     ),
   },
-
-  
 
   {
     element: <ProtectedRoute />,
@@ -37,6 +34,10 @@ const route = createBrowserRouter([
           {
             index: true,
             element: <Home />,
+          },
+          {
+            path: "bookings",
+            element: <Bookings />,
           },
           {
             path: "profile",

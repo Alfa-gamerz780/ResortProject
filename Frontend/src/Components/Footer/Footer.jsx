@@ -16,10 +16,10 @@ const Footer = () => {
                     <img src={logo} alt="" />
                     <p>Serenity Resort & Spa offers a unique blend of luxury, nature and comfort for a perfect escape.</p>
                     <div className='s-link'>
-                        <a href=""><i className="bi bi-facebook"></i></a>
-                        <a href=""><i className="bi bi-instagram"></i></a>
-                        <a href=""><i className="bi bi-twitter"></i></a>
-                        <a href=""><i className="bi bi-whatsapp"></i></a>
+                        <a href="https://facebook.com" target="_blank" rel="noreferrer"><i className="bi bi-facebook"></i></a>
+                        <a href="https://instagram.com" target="_blank" rel="noreferrer"><i className="bi bi-instagram"></i></a>
+                        <a href="https://twitter.com" target="_blank" rel="noreferrer"><i className="bi bi-twitter"></i></a>
+                        <a href="https://whatsapp.com" target="_blank" rel="noreferrer"><i className="bi bi-whatsapp"></i></a>
                     </div>
                 </div>
 
@@ -61,7 +61,7 @@ const Footer = () => {
 
                     <div className='contact-way'>
                         <i className="bi bi-geo-alt"></i>
-                        <p>123 Ocean Drive, Paradise Island Bail, Indonesia</p>
+                        <p>123 Ocean Drive, Paradise Island Bali, Indonesia</p>
                     </div>
 
                     <button onClick={() => {navigate('rooms')}}>Book Your Stay <i className="bi bi-arrow-right"></i></button>

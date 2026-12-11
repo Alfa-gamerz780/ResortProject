@@ -4,10 +4,13 @@ const addReview = async (req, res) => {
     try {
         const data = req.body;
 
+        const ratingValue = Math.min(5, Math.max(1, Number(data.rating) || 5));
+
         const review = await Review.create({
-            name: data.username,
+            name: data.username || data.name,
             email: data.email,
-            message: data.message
+            message: data.message,
+            rating: ratingValue,
         });
 
         res.status(201).json({
@@ -31,7 +34,7 @@ const addReview = async (req, res) => {
 const getReview = async (req, res) => {
     try {
 
-        const reviews = await Review.find();
+        const reviews = await Review.find().sort({ createdAt: -1 });
 
         res.status(200).json({
             success: true,
@@ -65,6 +68,7 @@ const dropReview = async (req, res) => {
         }
 
         res.status(200).json({
+            success: true,
             status: true,
             message: "Review Deleted"
         });

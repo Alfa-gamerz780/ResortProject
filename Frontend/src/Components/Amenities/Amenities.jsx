@@ -20,6 +20,13 @@ import { RiServiceBellLine } from "react-icons/ri";
 
 
 const Amenities = () => {
+  const scrollToAmenities = () => {
+    const el = document.getElementById('amenities-list');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <div>
 
@@ -29,13 +36,13 @@ const Amenities = () => {
           <span>AMENITIES</span><br />
           <b>Indulge in World Class <span>Experiences</span></b>
           <p>At Armonia Resort & Spa, every detail is designed to elevate your stay. From luxurious comfort to unforgettable experiences, we offer a wide range of amenities for your perfect getaway.</p>
-          <button>Explore Our Resort <i className="bi bi-arrow-right"></i></button>
+          <button type='button' onClick={scrollToAmenities}>Explore Our Resort <i className="bi bi-arrow-right"></i></button>
 
         </div>
 
       </div>
 
-        <div className='amenities-card-head'>
+        <div id='amenities-list' className='amenities-card-head'>
           <span>Our Amenities</span>
           <p>Designed for <span>Your Comfort</span></p>
         </div>

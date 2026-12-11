@@ -20,7 +20,6 @@ const RoomSet = () => {
   const {
     register,
     handleSubmit,
-    watch,
     reset,
     formState: { errors, isSubmitting },
   } = useForm()
@@ -73,9 +72,7 @@ const RoomSet = () => {
 
     } catch (error) {
       toast.error(
-        selectedRoom ?
-          "Can't Update Room" :
-          "Can't Add Room"
+        error || (selectedRoom ? "Can't Update Room" : "Can't Add Room")
       );
     }
     dispatch(getRoom());
@@ -95,7 +92,7 @@ const RoomSet = () => {
         }
       });
     } catch (error) {
-      toast.error("Can't Delete Room");
+      toast.error(error || "Can't Delete Room");
     }
   }
 
@@ -167,90 +164,136 @@ const RoomSet = () => {
             width: '100%'
           }}>
             <form className='room-form' onSubmit={handleSubmit(onSubmit)}>
-              <input
-                type="file"
-                accept="image/*"
-                {...register("roomImage",
-                  {
-                    required: selectedRoom ? false : "Image is required",
-                  }
+              {selectedRoom && (
+                <div className='room-edit-preview'>
+                  <img src={selectedRoom.roomImage} alt={selectedRoom.roomName} />
+                  <span>Editing: <b>{selectedRoom.roomName}</b> (upload new image only if changing)</span>
+                </div>
+              )}
+
+              <div className='room-file-field'>
+                <input
+                  type="file"
+                  accept="image/*"
+                  {...register("roomImage",
+                    {
+                      required: selectedRoom ? false : "Image is required",
+                    }
+                  )}
+                />
+                {errors.roomImage && <small className='room-error'>{errors.roomImage.message}</small>}
+              </div>
+
+              <div className='room-form-input'>
+                <div className='room-field'>
+                  <input
+                    type="text"
+                    placeholder='Name of Room'
+                    {...register("roomName",
+                      {
+                        required: "Room name is required",
+                      }
+                    )}
+                  />
+                  {errors.roomName && <small className='room-error'>{errors.roomName.message}</small>}
+                </div>
+
+                <div className='room-field'>
+                  <input
+                    type="number"
+                    placeholder='Room Price'
+                    {...register("roomPrice",
+                      {
+                        required: "Room price is required",
+                      }
+                    )}
+                  />
+                  {errors.roomPrice && <small className='room-error'>{errors.roomPrice.message}</small>}
+                </div>
+              </div>
+              <div className='room-form-input'>
+                <div className='room-field'>
+                  <input
+                    type="text"
+                    placeholder='Name of Bed'
+                    {...register("nameOfBed",
+                      {
+                        required: "Bed name is required",
+                      }
+                    )}
+                  />
+                  {errors.nameOfBed && <small className='room-error'>{errors.nameOfBed.message}</small>}
+                </div>
+
+                <div className='room-field'>
+                  <input
+                    type="number"
+                    placeholder='Number of Bed'
+                    {...register("noOfBed",
+                      {
+                        required: "Number of beds is required",
+                      }
+                    )}
+                  />
+                  {errors.noOfBed && <small className='room-error'>{errors.noOfBed.message}</small>}
+                </div>
+              </div>
+              <div className='room-form-input'>
+                <div className='room-field'>
+                  <input
+                    type="number"
+                    placeholder='Number of Guest'
+                    {...register("noOfGuest",
+                      {
+                        required: "Number of guests is required",
+                      }
+                    )}
+                  />
+                  {errors.noOfGuest && <small className='room-error'>{errors.noOfGuest.message}</small>}
+                </div>
+
+                <div className='room-field'>
+                  <input
+                    type="number"
+                    placeholder='Room Area'
+                    {...register("roomArea",
+                      {
+                        required: "Room area is required",
+                      }
+                    )}
+                  />
+                  {errors.roomArea && <small className='room-error'>{errors.roomArea.message}</small>}
+                </div>
+              </div>
+
+              <div className='room-textarea-field'>
+                <textarea
+                  placeholder='Room Description'
+                  {...register("roomDescription",
+                    {
+                      required: "Room description is required",
+                    }
+                  )}
+                ></textarea>
+                {errors.roomDescription && <small className='room-error'>{errors.roomDescription.message}</small>}
+              </div>
+
+              <div className='room-form-actions'>
+                <button disabled={isSubmitting} type='submit'>{selectedRoom ? "Update" : "Submit"}</button>
+                {selectedRoom && (
+                  <button
+                    type='button'
+                    className='room-cancel-btn'
+                    onClick={() => {
+                      setSelectedRoom(null);
+                      reset({});
+                      setEditMode(true);
+                    }}
+                  >
+                    Cancel
+                  </button>
                 )}
-              />
-              <div className='room-form-input'>
-                <input
-                  type="text"
-                  placeholder='Name of Room'
-                  {...register("roomName",
-                    {
-                      required: true,
-                    }
-                  )}
-                />
-
-                <input
-                  type="number"
-                  placeholder='Room Price'
-                  {...register("roomPrice",
-                    {
-                      required: true,
-                    }
-                  )}
-                />
               </div>
-              <div className='room-form-input'>
-
-                <input
-                  type="text"
-                  placeholder='Name of Bed'
-                  {...register("nameOfBed",
-                    {
-                      required: true,
-                    }
-                  )}
-                />
-
-                <input
-                  type="number"
-                  placeholder='Number of Bed'
-                  {...register("noOfBed",
-                    {
-                      required: true,
-                    }
-                  )}
-                />
-              </div>
-              <div className='room-form-input'>
-
-                <input
-                  type="number"
-                  placeholder='Number of Guest'
-                  {...register("noOfGuest",
-                    {
-                      required: true,
-                    }
-                  )}
-                />
-
-                <input
-                  type="number"
-                  placeholder='Room Area'
-                  {...register("roomArea",
-                    {
-                      required: true,
-                    }
-                  )}
-                />
-              </div>
-
-              <textarea
-                placeholder='Room Description'
-                {...register("roomDescription",
-                  {
-                    required: true,
-                  }
-                )}
-              ></textarea>
-              <button disabled={isSubmitting} type='submit'>{selectedRoom ? "Update" : "Submit"}</button>
             </form>
           </div>
       }

@@ -1,10 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import './Home.css';
 import '../Animation.css'
 import reward from '../../assets/vector-award.png';
-import room1 from '../../assets/room1.png';
 import resortView from '../../assets/resortView.mp4';
-import pic2 from '../../assets/pic2.png'
+import pic1 from '../../assets/pic1.png';
+import pic2 from '../../assets/pic2.png';
+import pic3 from '../../assets/pic3.png';
+import pic4 from '../../assets/pic4.png';
 
 import { useNavigate } from 'react-router-dom'
 
@@ -43,7 +45,7 @@ const Home = () => {
             <p>Escape. Relax. Rejuvenate.</p>
             <p id='hero-head'>Experience Luxury Like <i>Never</i> Before </p>
             <p>Serenity Resort & Spa offers the perfect blend of nature, comfort and world-class hospitality.</p>
-            <button className='mt-4'>Explore Rooms <i className="bi bi-arrow-right"></i></button>
+            <button type="button" className='mt-4' onClick={() => navigate('/rooms')}>Explore Rooms <i className="bi bi-arrow-right"></i></button>
           </div>
 
 
@@ -85,15 +87,15 @@ const Home = () => {
 
             <div>
               <div className='tag-out'><GiForkKnifeSpoon className='tag' /></div>
-              <p>Scenic Views</p>
-              <span>Breathtaking views of ocean & gardens</span>
+              <p>Fine Dining</p>
+              <span>Exquisite cuisines crafted by world-class chefs</span>
             </div>
 
 
             <div>
               <div className='tag-out'><PiFlowerLotus className='tag' /></div>
-              <p>Scenic Views</p>
-              <span>Breathtaking views of ocean & gardens</span>
+              <p>Luxury Spa</p>
+              <span>Holistic therapies to relax your mind & body</span>
             </div>
           </div>
 
@@ -236,10 +238,10 @@ const Home = () => {
         </div>
 
         <div className='gallery-img'>
-          <img src={pic2} alt="" />
-          <img src={pic2} alt="" />
-          <img src={pic2} alt="" />
-          <img src={pic2} alt="" />
+          <img src={pic1} alt="Resort view 1" />
+          <img src={pic2} alt="Resort view 2" />
+          <img src={pic3} alt="Resort view 3" />
+          <img src={pic4} alt="Resort view 4" />
         </div>
 
         <div id='gallery-btn'>
