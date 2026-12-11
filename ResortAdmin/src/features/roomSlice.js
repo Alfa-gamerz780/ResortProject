@@ -1,6 +1,6 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 import axios from 'axios';
-import { BASE_URL } from '../config/api';
+import { BASE_URL, getAuthHeaders } from '../config/api';
 
 const initialState = {
     rooms: [],
@@ -28,7 +28,7 @@ export const addRoom = createAsyncThunk(
             const response = await axios.post(
                 `${BASE_URL}/api/room/add`,
                 formData,
-                { withCredentials: true }
+                { withCredentials: true, headers: getAuthHeaders() }
             );
 
             return response.data.data;
@@ -73,7 +73,8 @@ export const deleteRoom = createAsyncThunk(
                 `${BASE_URL}/api/room/delete/${id}`,
                 {
                     method: "DELETE",
-                    credentials: "include"
+                    credentials: "include",
+                    headers: getAuthHeaders()
                 }
             );
 
@@ -116,7 +117,7 @@ export const editRoom = createAsyncThunk(
             const response = await axios.put(
                 `${BASE_URL}/api/room/update/${id}`,
                 formData,
-                { withCredentials: true }
+                { withCredentials: true, headers: getAuthHeaders() }
             );
 
             return response.data.data;

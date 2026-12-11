@@ -2,6 +2,20 @@ import Login from '../Models/admin.model.js'
 import jwt from 'jsonwebtoken'
 import bcrypt from 'bcryptjs'
 
+const getCookieOptions = (req) => {
+    const isHttps =
+        req.secure ||
+        req.headers["x-forwarded-proto"] === "https" ||
+        process.env.NODE_ENV === "production";
+
+    return {
+        httpOnly: true,
+        secure: Boolean(isHttps),
+        sameSite: isHttps ? "none" : "lax",
+        path: "/",
+    };
+};
+
 const addAdmin = async (req, res) => {
     try {
         const data = req.body;
@@ -82,16 +96,14 @@ const loginAdmin = async (req, res) => {
         );
 
         res.cookie("token", token, {
-            httpOnly: true,
-            secure: false,
-            sameSite: "lax",
-            path: "/",
+            ...getCookieOptions(req),
             maxAge: 24 * 60 * 60 * 1000
         });
 
         return res.status(200).json({
             success: true,
             message: "Login Successfully",
+            token,
             user: {
                 id: findEmp._id,
                 empEmail: findEmp.empEmail,
@@ -112,12 +124,7 @@ const loginAdmin = async (req, res) => {
 
 const logoutAdmin = async (req, res) => {
     try {
-        res.clearCookie("token", {
-            httpOnly: true,
-            secure: false,
-            sameSite: "lax",
-            path: "/"
-        });
+        res.clearCookie("token", getCookieOptions(req));
 
         return res.status(200).json({
             success: true,
@@ -250,7 +257,9 @@ const deleteAdmin = async (req, res) => {
 
 const checkAuth = async (req, res) => {
     try {
-        const token = req.cookies.token;
+        const token =
+            req.cookies?.token ||
+            req.header("Authorization")?.replace("Bearer ", "");
 
         if (!token) {
             return res.status(401).json({

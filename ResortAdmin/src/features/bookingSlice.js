@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
-import { BASE_URL } from "../config/api";
+import { BASE_URL, getAuthHeaders } from "../config/api";
 
 const initialState = {
     bookings: [],
@@ -14,7 +14,7 @@ export const getBookings = createAsyncThunk(
         try {
             const response = await axios.get(
                 `${BASE_URL}/api/booking/all`,
-                { withCredentials: true }
+                { withCredentials: true, headers: getAuthHeaders() }
             );
 
             return response.data.bookings || [];
@@ -33,7 +33,7 @@ export const updateBookingStatus = createAsyncThunk(
             const response = await axios.patch(
                 `${BASE_URL}/api/booking/status/${id}`,
                 { status },
-                { withCredentials: true }
+                { withCredentials: true, headers: getAuthHeaders() }
             );
 
             return response.data.data;
@@ -51,7 +51,7 @@ export const deleteBooking = createAsyncThunk(
         try {
             await axios.delete(
                 `${BASE_URL}/api/booking/delete/${id}`,
-                { withCredentials: true }
+                { withCredentials: true, headers: getAuthHeaders() }
             );
 
             return id;

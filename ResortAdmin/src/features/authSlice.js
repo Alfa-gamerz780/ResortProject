@@ -1,10 +1,10 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 import axios from 'axios';
-import { BASE_URL } from '../config/api';
+import { BASE_URL, getAuthHeaders } from '../config/api';
 
 const initialState = {
     user: null,
-    token: null,
+    token: localStorage.getItem("adminToken") || null,
     staff: [],
     isAuthenticated: false,
     loading: true,
@@ -43,6 +43,7 @@ export const logoutThunk = createAsyncThunk(
                 {},
                 {
                     withCredentials: true,
+                    headers: getAuthHeaders(),
                     timeout: 5000
                 }
             );
@@ -64,6 +65,7 @@ export const getAdmin = createAsyncThunk(
                 `${BASE_URL}/api/admin/staff`,
                 {
                     withCredentials: true,
+                    headers: getAuthHeaders(),
                     timeout: 5000
                 }
             );
@@ -86,6 +88,7 @@ export const addStaff = createAsyncThunk(
                 data,
                 {
                     withCredentials: true,
+                    headers: getAuthHeaders(),
                     timeout: 5000
                 }
             );
@@ -108,6 +111,7 @@ export const updateStaff = createAsyncThunk(
                 data,
                 {
                     withCredentials: true,
+                    headers: getAuthHeaders(),
                     timeout: 5000
                 }
             );
@@ -129,6 +133,7 @@ export const deleteStaff = createAsyncThunk(
                 `${BASE_URL}/api/admin/staff/${id}`,
                 {
                     withCredentials: true,
+                    headers: getAuthHeaders(),
                     timeout: 5000
                 }
             );
@@ -150,6 +155,7 @@ export const checkAuth = createAsyncThunk(
                 `${BASE_URL}/api/admin/verify`,
                 {
                     withCredentials: true,
+                    headers: getAuthHeaders(),
                     timeout: 5000
                 }
             );
@@ -176,6 +182,10 @@ const authSlice = createSlice({
             .addCase(loginThunk.fulfilled, (state, action) => {
                 state.actionLoading = false;
                 state.user = action.payload.user;
+                state.token = action.payload.token || null;
+                if (action.payload.token) {
+                    localStorage.setItem("adminToken", action.payload.token);
+                }
                 state.isAuthenticated = true;
             })
             .addCase(loginThunk.rejected, (state, action) => {
@@ -186,6 +196,7 @@ const authSlice = createSlice({
             .addCase(logoutThunk.fulfilled, (state) => {
                 state.user = null;
                 state.token = null;
+                localStorage.removeItem("adminToken");
                 state.isAuthenticated = false;
             })
 
@@ -261,6 +272,8 @@ const authSlice = createSlice({
                 state.loading = false;
                 state.isAuthenticated = false;
                 state.user = null;
+                state.token = null;
+                localStorage.removeItem("adminToken");
             });
     }
 });

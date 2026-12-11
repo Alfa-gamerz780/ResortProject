@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from 'axios'
-import { BASE_URL } from "../config/api";
+import { BASE_URL, getAuthHeaders } from "../config/api";
 
 const initialState = {
     reviews: [],
@@ -36,7 +36,8 @@ export const dropReview = createAsyncThunk(
                 `${BASE_URL}/api/review/remove/${id}`,
                 {
                     method: "DELETE",
-                    credentials: "include"
+                    credentials: "include",
+                    headers: getAuthHeaders()
                 }
             );
 
