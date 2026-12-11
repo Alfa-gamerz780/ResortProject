@@ -20,8 +20,8 @@ app.use(cors({
             /^http:\/\/localhost:\d+$/.test(origin) ||
             /^http:\/\/127\.0\.0\.1:\d+$/.test(origin) ||
             origin === "https://resortproject-rx20.onrender.com" ||
-            origin === "https://resort-project-2v8s.vercel.app" ||
-            origin === "https://resort-project-v1ln.vercel.app";
+            origin === "https://resort-project-2v8s.vercel.app"||
+            origin === "https://resort-project-v1ln.vercel.app/";
 
         if (isAllowedOrigin) {
             callback(null, true);
