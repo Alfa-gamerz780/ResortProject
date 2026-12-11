@@ -11,18 +11,25 @@ import bookingRouter from './Routes/booking.routes.js';
 
 const app = express();
 
+
 app.use(cors({
     origin: (origin, callback) => {
-        const isLocalOrigin = !origin ||
+        const isAllowedOrigin =
+            !origin ||
             /^http:\/\/localhost:\d+$/.test(origin) ||
-            /^http:\/\/127\.0\.0\.1:\d+$/.test(origin)||
-            "https://resortproject-rx20.onrender.com"||
-            "https://resort-project-2v8s.vercel.app";
+            /^http:\/\/127\.0\.0\.1:\d+$/.test(origin) ||
+            origin === "https://resortproject-rx20.onrender.com" ||
+            origin === "https://resort-project-2v8s.vercel.app";
 
-        callback(null, isLocalOrigin);
+        if (isAllowedOrigin) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS: " + origin));
+        }
     },
     credentials: true,
 }));
+
 
 
 app.use(express.json({limit: "16kb"}));
