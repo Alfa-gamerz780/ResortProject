@@ -1,15 +1,9 @@
-.app-div{
-   height: 6.2rem;
+.app-div {
+    height: 76px;
 }
 
-@media (width < 500px) {
-    .app-div{
-        height: 5rem;
-    }
-}
-
-@media (width < 350px) {
-    .app-div{
-        height: 4.5rem;
+@media (max-width: 650px) {
+    .app-div {
+        height: 68px;
     }
 }

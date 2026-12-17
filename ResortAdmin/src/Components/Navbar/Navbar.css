@@ -1,44 +1,55 @@
-.navbar-div{
-    padding: 1rem;
+.navbar-div {
+    padding: 0.9rem 4%;
     background-color: #0F4C45;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.14);
 }
 
-.navbar-div ul{
+.navbar-div ul {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 1rem 2.5rem;
-    font-size: 1rem;
+    gap: 1rem 2.2rem;
+    font-size: 1.05rem;
     margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
-.navbar-div a{
+.navbar-div a {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
     font-family: "Cormorant Garamond", serif;
+    font-size: 1.15rem;
+    font-weight: 600;
     text-decoration: none;
-    &:hover{
-        color: #C89B3C;
-        text-shadow: 0 0 12px #C89B3C;
-    }
+    white-space: nowrap;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
 }
 
-.not-active{
-    color: white;
-}
-
-.nav-active{
+.navbar-div a:hover {
     color: #C89B3C;
     text-shadow: 0 0 12px #C89B3C;
 }
 
-.navbar-div button{
-    padding: 0.5rem 1rem;
+.not-active {
+    color: white;
+}
+
+.nav-active {
+    color: #C89B3C;
+    text-shadow: 0 0 12px #C89B3C;
+}
+
+.navbar-div button {
+    padding: 0.5rem 1.1rem;
     border-radius: 22px;
     border: none;
     color: white;
@@ -46,48 +57,48 @@
 }
 
 #nav-toggle {
-    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.25);
     background-color: #0F4C45;
     color: white;
-    padding: 5px 10px;
+    padding: 6px 10px;
     border-radius: 8px;
     display: none;
+    font-size: 1.25rem;
+    line-height: 1;
 }
 
-@media (width < 1100px) {
-    .navbar-div{
-        justify-content: end;
-        gap: 2rem;
+@media (max-width: 1100px) {
+    .navbar-div {
+        justify-content: flex-end;
+        gap: 1rem;
     }
 
     #nav-ul {
-        display: none;
         position: absolute;
-        top: 4.5rem;
-        right: 1rem;
-        padding: 1rem;
+        top: calc(100% + 0.5rem);
+        right: 4%;
+        padding: 1.25rem 1.5rem;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         background-color: #0f4c45;
-        width: 20%;
-        border-radius: 12px;
+        min-width: 210px;
+        border-radius: 14px;
+        border: 1px solid rgba(200, 155, 60, 0.35);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+        z-index: 1000;
     }
 
     #nav-toggle {
-        display: block;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
     }
 }
 
-@media (width< 650px) {
-    #nav-ul{
-        width: 30%;
-    }
-}
-
-
-@media (width< 450px) {
-    #nav-ul{
-        width: 50%;
+@media (max-width: 500px) {
+    #nav-ul {
+        width: calc(100% - 8%);
+        max-width: 270px;
     }
 }

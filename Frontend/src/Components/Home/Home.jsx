@@ -69,7 +69,7 @@ const Home = () => {
 
 
       {/* About */}
-      <div className='about-div'>
+      <div className='home-about-div'>
 
         <div className='about-content'>
           <p id='about-up'>About Us</p>

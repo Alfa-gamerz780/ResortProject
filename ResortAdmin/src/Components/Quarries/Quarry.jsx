@@ -39,7 +39,10 @@ const Quarry = () => {
             <div style={{ height: '3rem' }}></div>
 
             <div className="quarry-card-outer">
-                {quarryShow?.map((quarry) => (
+                {quarryShow?.length === 0 ? (
+                    <p className="admin-empty-list">No guest queries yet.</p>
+                ) : (
+                    quarryShow?.map((quarry) => (
                     <div className="quarry-card" key={quarry._id}>
                         <b>{quarry.name}</b>
                         <small>{quarry.email}</small>
@@ -74,7 +77,8 @@ const Quarry = () => {
                             </button>
                         </div>
                     </div>
-                ))}
+                ))
+                )}
             </div>
         </div>
     )

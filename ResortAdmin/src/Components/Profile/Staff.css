@@ -26,9 +26,12 @@
     flex-direction: column;
     justify-content: space-between;
     padding: 1.25rem;
-    border: 1px solid #222;
+    border: 1px solid #e2e8f0;
     border-radius: 1.5rem;
     background: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    min-width: 0;
+    word-break: break-word;
 }
 
 .staff-card-head {
@@ -156,17 +159,17 @@
     background-color: #666 !important;
 }
 
-@media (width < 1050px) {
+@media (max-width: 1050px) {
     .staff-card-outer {
         grid-template-columns: repeat(2, 1fr);
     }
 
     .staff-form-input {
-        width: 90%;
+        width: 92%;
     }
 }
 
-@media (width < 650px) {
+@media (max-width: 650px) {
     .staff-card-outer {
         grid-template-columns: 1fr;
     }

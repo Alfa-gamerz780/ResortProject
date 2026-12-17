@@ -38,7 +38,10 @@ const Review = () => {
       <div style={{ height: '3rem' }}></div>
 
       <div className="review-card-outer">
-        {reviewShow?.map((review) => {
+        {reviewShow?.length === 0 ? (
+          <p className="admin-empty-list">No guest reviews yet.</p>
+        ) : (
+          reviewShow?.map((review) => {
           const stars = Number(review.rating) || 5;
           return (
             <div className="review-card" key={review._id}>
@@ -73,7 +76,8 @@ const Review = () => {
               </div>
             </div>
           );
-        })}
+        })
+        )}
       </div>
     </div>
   )
